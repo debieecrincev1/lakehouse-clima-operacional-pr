@@ -1,0 +1,58 @@
+resources:
+  jobs:
+    pipeline_clima_pr:
+      name: Lakehouse de Clima Operacional PR
+      max_concurrent_runs: 1
+      parameters:
+        - name: catalogo
+          default: clima_operacional_pr
+        - name: inicio
+          default: "2025-01-01"
+        - name: fim
+          default: "2025-12-31"
+        - name: modo_fonte
+          default: api
+        - name: grupo_leitura
+          default: ""
+        - name: corte_calor_c
+          default: "35"
+        - name: corte_chuva_mm
+          default: "30"
+        - name: corte_rajada_kmh
+          default: "60"
+      tasks:
+        - task_key: landing
+          timeout_seconds: 900
+          max_retries: 1
+          notebook_task:
+            notebook_path: ../notebooks/01_landing.py
+            base_parameters:
+              projeto_dir: "${workspace.file_path}"
+              execucao_id: "{{job.run_id}}"
+        - task_key: bronze
+          depends_on:
+            - task_key: landing
+          timeout_seconds: 900
+          notebook_task:
+            notebook_path: ../notebooks/02_bronze.py
+            base_parameters:
+              projeto_dir: "${workspace.file_path}"
+              execucao_id: "{{job.run_id}}"
+        - task_key: silver
+          depends_on:
+            - task_key: bronze
+          timeout_seconds: 900
+          notebook_task:
+            notebook_path: ../notebooks/03_silver.py
+            base_parameters:
+              projeto_dir: "${workspace.file_path}"
+              execucao_id: "{{job.run_id}}"
+        - task_key: gold
+          depends_on:
+            - task_key: silver
+          timeout_seconds: 900
+          notebook_task:
+            notebook_path: ../notebooks/04_gold.py
+            base_parameters:
+              projeto_dir: "${workspace.file_path}"
+              execucao_id: "{{job.run_id}}"

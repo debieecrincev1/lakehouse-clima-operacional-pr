@@ -1,0 +1,40 @@
+{
+  "inicio": "2025-01-01",
+  "fim": "2025-12-31",
+  "modo_fonte": "snapshot",
+  "ingestao_utc": "2026-12-18T11:53:57.935069+00:00",
+  "arquivos": [
+    {
+      "municipio_id": "curitiba",
+      "arquivo": "curitiba.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-25.43&longitude=-49.27&start_date=2025-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_gusts_10m_max&timezone=America%2FSao_Paulo",
+      "linhas": 365,
+      "bytes": 10667,
+      "sha256": "acd34a43d2405198bf8e3b7d9ba67f3b0049966c62a3aeb33a184b0052412902"
+    },
+    {
+      "municipio_id": "londrina",
+      "arquivo": "londrina.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-23.31&longitude=-51.16&start_date=2025-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_gusts_10m_max&timezone=America%2FSao_Paulo",
+      "linhas": 365,
+      "bytes": 10659,
+      "sha256": "032e30558756d11e87f4cfc0360df0a17befb6172aded0b1abfceab10b2fc1a0"
+    },
+    {
+      "municipio_id": "maringa",
+      "arquivo": "maringa.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-23.42&longitude=-51.94&start_date=2025-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_gusts_10m_max&timezone=America%2FSao_Paulo",
+      "linhas": 365,
+      "bytes": 10655,
+      "sha256": "bc27bc541897f4c1961417e26636acc0246b3bd7ae76c4f8544f664576d47b9f"
+    },
+    {
+      "municipio_id": "cascavel",
+      "arquivo": "cascavel.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-24.95&longitude=-53.46&start_date=2025-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_gusts_10m_max&timezone=America%2FSao_Paulo",
+      "linhas": 365,
+      "bytes": 10664,
+      "sha256": "f18ba5b98c3282b9f10265a1a6f4c5fd5ab5dd1b8f3a88825e5d05cabdd7a589"
+    }
+  ]
+}

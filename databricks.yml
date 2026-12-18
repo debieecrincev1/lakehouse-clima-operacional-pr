@@ -1,0 +1,10 @@
+bundle:
+  name: lakehouse-clima-operacional-pr
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    default: true
+    mode: development
